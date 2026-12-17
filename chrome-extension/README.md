@@ -15,5 +15,5 @@ Role-aware Chrome Extension backed by the AI-SOC FastAPI platform (`http://127.0
 2. Open Chrome and go to `chrome://extensions`.
 3. Enable **Developer mode** (top right).
 4. Click **Load unpacked** and select:
-   `C:\Users\adity\.gemini\antigravity\scratch\AI-SOC\chrome-extension`
+   `E:\AI-SOC\chrome-extension`
 5. Pin **AI-SOC Guard**, click its icon, and sign in (or click **Normal User** vs **Organization Admin** / **SOC Analyst** quick-switch buttons).
