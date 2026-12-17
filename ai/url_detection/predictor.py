@@ -71,6 +71,19 @@ class URLPredictor:
         risk_score = round(min(1.0, 0.65 * ml_prob + 0.35 * heuristic_score), 4)
         host = (urlparse(normalized).hostname or "").lower()
         reasons = list(extracted.reasons)
+        if host in {"localhost", "127.0.0.1", "::1"}:
+            return {
+                "url": url,
+                "normalized_url": normalized,
+                "risk_score": 0.0,
+                "risk_score_100": 0,
+                "classification": "SAFE",
+                "confidence": 0.99,
+                "confidence_pct": 99,
+                "advisory": "Local loopback development address.",
+                "reasons": ["Localhost loopback address"],
+                "features": feats,
+            }
         if host:
             ti = analyze_domain(host)
             if ti.get("reputation") == "malicious":

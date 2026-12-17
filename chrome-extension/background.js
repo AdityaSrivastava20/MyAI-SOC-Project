@@ -58,6 +58,30 @@ function localInspectUrl(rawUrl, detailMode = "normal") {
     const parsed = new URL(rawUrl);
     hostname = (parsed.hostname || "").toLowerCase();
     scheme = parsed.protocol;
+    if (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1") {
+      return detailMode === "enterprise"
+        ? {
+            detail_mode: "enterprise",
+            target_type: "website",
+            target: rawUrl,
+            classification: "SAFE",
+            risk_score_100: 0,
+            confidence_pct: 99,
+            advisory: "Local loopback development address.",
+            reasons: ["Localhost loopback address"],
+            mitre_attck: {},
+            threat_intel: { highest_reputation: "benign", domain_info: null },
+          }
+        : {
+            detail_mode: "normal",
+            target_type: "website",
+            target: rawUrl,
+            classification: "SAFE",
+            risk_score_100: 0,
+            summary: "Website classified as SAFE (0/100).",
+            advisory: "Local development URL — safe.",
+          };
+    }
     const full = `${hostname}${parsed.pathname}${parsed.search}`.toLowerCase();
     const tld = hostname.includes(".") ? hostname.split(".").pop() : "";
 
@@ -521,7 +545,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
   const isErrorPage = rawUrl.startsWith("chrome-error://");
   const candidateUrl = isErrorPage ? tabLastUrl.get(tabId) || "" : rawUrl;
   if (!candidateUrl || !/^https?:/i.test(candidateUrl)) return;
-  if (candidateUrl.startsWith("http://localhost:5173") || candidateUrl.startsWith("http://127.0.0.1:5173") || candidateUrl.startsWith("http://127.0.0.1:8000")) return;
+  if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(candidateUrl)) return;
 
   const isNewUrl = Boolean(changeInfo.url && tabLastUrl.get(tabId) !== changeInfo.url);
   const isLoaded = changeInfo.status === "complete";
