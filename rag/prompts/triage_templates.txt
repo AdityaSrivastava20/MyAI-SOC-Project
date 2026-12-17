@@ -1,0 +1,4 @@
+ALERT TRIAGE TEMPLATE
+Severity: {severity} | Category: {category} | Risk Score: {risk_score_100}/100
+Source IP: {source_ip} | Target: {target}
+Recommended Playbook: {playbook_title}

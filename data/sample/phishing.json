@@ -1,0 +1,11 @@
+{
+  "scenario": "Credential Harvesting Phishing Campaign",
+  "sender": "security-alerts@micros0ft-support-verify.xyz",
+  "recipient": "finance.lead@acme-corp.local",
+  "subject": "URGENT: Your Corporate SSO Password Expires in 2 Hours — Immediate Verification Required",
+  "body": "Dear Employee,\n\nWe detected unusual sign-in activity on your Microsoft 365 corporate account from Moscow, Russia. Your access will be suspended within 2 hours unless you verify your credentials immediately.\n\nVerify Account Now: http://secure-login-example.xyz/verify/account?token=99281a\n\nFailure to complete verification will lock your payroll and email access.\n\nIT Security Desk",
+  "urls": [
+    "http://secure-login-example.xyz/verify/account?token=99281a"
+  ],
+  "attachments": []
+}

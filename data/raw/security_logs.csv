@@ -1,0 +1,17 @@
+timestamp,username,source_ip,event_type,failed_attempts,distinct_ips_24h,bytes_transferred,port,hour_of_day,label
+2026-12-15T09:10:00Z,alice,10.0.2.14,successful_login,0,1,4200,443,9,0
+2026-12-15T09:30:00Z,bob,10.0.2.18,successful_login,1,1,3800,443,9,0
+2026-12-15T10:15:00Z,charlie,10.0.2.21,api_request,0,1,12500,443,10,0
+2026-12-15T11:05:00Z,alice,10.0.2.14,file_access,0,1,8400,443,11,0
+2026-12-15T13:20:00Z,diana,10.0.2.33,successful_login,0,1,5100,443,13,0
+2026-12-15T14:40:00Z,evan,10.0.2.45,successful_login,1,2,6200,22,14,0
+2026-12-15T15:10:00Z,bob,10.0.2.18,api_request,0,1,9800,443,15,0
+2026-12-15T16:00:00Z,fiona,10.0.2.50,successful_login,0,1,4100,443,16,0
+2026-12-15T16:45:00Z,george,10.0.2.55,successful_login,0,1,3900,443,16,0
+2026-12-15T17:15:00Z,alice,10.0.2.14,successful_login,0,1,4400,443,17,0
+2026-12-15T02:10:00Z,sarah.chen,91.132.147.22,failed_login,37,7,185000,22,2,1
+2026-12-15T03:05:00Z,root,185.220.101.45,failed_login,45,4,92000,22,3,1
+2026-12-15T01:45:00Z,admin,45.155.205.11,port_scan,28,5,450000,3389,1,1
+2026-12-15T04:12:00Z,deploy,185.220.101.45,suspicious_command,15,3,1250000,22,4,1
+2026-12-15T02:55:00Z,svc_backup,194.26.135.88,dos_activity,12,8,9800000,443,2,1
+2026-12-15T03:30:00Z,john.doe,103.21.244.19,credential_attack,24,6,340000,443,3,1

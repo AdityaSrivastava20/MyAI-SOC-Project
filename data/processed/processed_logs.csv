@@ -1,0 +1,17 @@
+timestamp,username,source_ip,event_type,label,failed_attempts,distinct_ips_24h,bytes_transferred_log,is_privileged_port,is_off_hours,is_suspicious_event_type
+2026-12-15T09:10:00Z,alice,10.0.2.14,successful_login,0,0.0,1.0,8.3431,0.0,0.0,0.0
+2026-12-15T09:30:00Z,bob,10.0.2.18,successful_login,0,1.0,1.0,8.243,0.0,0.0,0.0
+2026-12-15T10:15:00Z,charlie,10.0.2.21,api_request,0,0.0,1.0,9.4336,0.0,0.0,0.0
+2026-12-15T11:05:00Z,alice,10.0.2.14,file_access,0,0.0,1.0,9.0361,0.0,0.0,0.0
+2026-12-15T13:20:00Z,diana,10.0.2.33,successful_login,0,0.0,1.0,8.5372,0.0,0.0,0.0
+2026-12-15T14:40:00Z,evan,10.0.2.45,successful_login,0,1.0,2.0,8.7325,1.0,0.0,0.0
+2026-12-15T15:10:00Z,bob,10.0.2.18,api_request,0,0.0,1.0,9.1902,0.0,0.0,0.0
+2026-12-15T16:00:00Z,fiona,10.0.2.50,successful_login,0,0.0,1.0,8.319,0.0,0.0,0.0
+2026-12-15T16:45:00Z,george,10.0.2.55,successful_login,0,0.0,1.0,8.269,0.0,0.0,0.0
+2026-12-15T17:15:00Z,alice,10.0.2.14,successful_login,0,0.0,1.0,8.3896,0.0,0.0,0.0
+2026-12-15T02:10:00Z,sarah.chen,91.132.147.22,failed_login,1,37.0,7.0,12.1281,1.0,1.0,1.0
+2026-12-15T03:05:00Z,root,185.220.101.45,failed_login,1,45.0,4.0,11.4296,1.0,1.0,1.0
+2026-12-15T01:45:00Z,admin,45.155.205.11,port_scan,1,28.0,5.0,13.017,1.0,1.0,1.0
+2026-12-15T04:12:00Z,deploy,185.220.101.45,suspicious_command,1,15.0,3.0,14.0387,1.0,1.0,1.0
+2026-12-15T02:55:00Z,svc_backup,194.26.135.88,dos_activity,1,12.0,8.0,16.0979,0.0,1.0,1.0
+2026-12-15T03:30:00Z,john.doe,103.21.244.19,credential_attack,1,24.0,6.0,12.7367,0.0,1.0,1.0

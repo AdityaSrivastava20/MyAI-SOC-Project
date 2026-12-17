@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "AI-SOC Guard — Personal & Enterprise Threat Extension",
+  "version": "1.0.0",
+  "description": "Role-aware AI-SOC Chrome Extension: simple protection alerts for personal users, full threat-intel/MITRE/IOC popups for enterprise & organization teams across websites, files, and Gmail.",
+  "permissions": [
+    "activeTab",
+    "tabs",
+    "storage",
+    "downloads",
+    "contextMenus",
+    "notifications"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*",
+    "https://mail.google.com/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI-SOC Guard",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "css": ["content_overlay.css"],
+      "js": ["content_overlay.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content_gmail.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["warning.html", "icons/*"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

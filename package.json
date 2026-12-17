@@ -1,0 +1,11 @@
+{
+  "name": "ai-soc-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-SOC — AI-Powered Cybersecurity Operations Platform",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "build:frontend": "npm --prefix frontend run build",
+    "install:frontend": "npm --prefix frontend install"
+  }
+}

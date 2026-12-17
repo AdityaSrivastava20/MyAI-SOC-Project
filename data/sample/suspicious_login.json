@@ -1,0 +1,38 @@
+{
+  "scenario": "Impossible Travel & Multi-IP Cloud Login Anomaly",
+  "username": "sarah.chen@acme-corp.local",
+  "events": [
+    {
+      "timestamp": "2026-12-15T02:14:00Z",
+      "source_type": "cloudtrail",
+      "source_ip": "91.132.147.22",
+      "country": "RU",
+      "username": "sarah.chen@acme-corp.local",
+      "event_type": "failed_login",
+      "failed_attempts": 19,
+      "distinct_ips_24h": 6,
+      "hour_of_day": 2,
+      "message": "ConsoleLogin failed 19 times from 91.132.147.22 across 6 IPs"
+    },
+    {
+      "timestamp": "2026-12-15T02:18:22Z",
+      "source_type": "cloudtrail",
+      "source_ip": "91.132.147.22",
+      "country": "RU",
+      "username": "sarah.chen@acme-corp.local",
+      "event_type": "successful_login",
+      "failed_attempts": 0,
+      "distinct_ips_24h": 7,
+      "hour_of_day": 2,
+      "message": "ConsoleLogin succeeded without MFA challenge override from 91.132.147.22"
+    },
+    {
+      "timestamp": "2026-12-15T02:23:10Z",
+      "source_type": "cloudtrail",
+      "source_ip": "91.132.147.22",
+      "username": "sarah.chen@acme-corp.local",
+      "event_type": "privilege_escalation",
+      "message": "AttachUserPolicy AdministratorAccess to sarah.chen@acme-corp.local"
+    }
+  ]
+}

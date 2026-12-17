@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI-SOC Guard</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <div class="brand">AI-SOC Guard</div>
+        <div class="subtitle">Detect • Correlate • Protect</div>
+      </div>
+      <span id="role-pill" class="pill pill-muted">Signed Out</span>
+    </header>
+
+    <!-- Sign-in View -->
+    <section id="auth-view" class="panel">
+      <h2 class="section-title">Sign In to AI-SOC</h2>
+      <form id="login-form" class="stack">
+        <input id="login-email" type="email" placeholder="Email" required />
+        <input id="login-password" type="password" placeholder="Password" required />
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+      <div id="auth-error" class="error hidden"></div>
+
+      <div class="quick-switch">
+        <div class="hint">Quick Switch Demo Account:</div>
+        <div class="grid-2">
+          <button type="button" class="btn btn-ghost demo-btn" data-email="alex.user@personal.local" data-pass="User@12345">
+            Normal User
+          </button>
+          <button type="button" class="btn btn-ghost demo-btn" data-email="orgadmin@acme-corp.local" data-pass="Admin@12345">
+            Organization Admin
+          </button>
+          <button type="button" class="btn btn-ghost demo-btn" data-email="analyst@acme-corp.local" data-pass="Analyst@12345">
+            SOC Analyst
+          </button>
+          <button type="button" class="btn btn-ghost demo-btn" data-email="employee@acme-corp.local" data-pass="Employee@12345">
+            Employee
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Extension View -->
+    <section id="main-view" class="panel hidden">
+      <div class="user-bar">
+        <div>
+          <div id="user-name" class="user-name"></div>
+          <div id="mode-caption" class="hint"></div>
+        </div>
+        <button id="logout-btn" class="btn btn-ghost btn-sm">Sign Out</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" data-tab="website">Website</button>
+        <button class="tab" data-tab="files">Files</button>
+        <button class="tab" data-tab="gmail">Gmail</button>
+      </div>
+
+      <!-- Website Tab -->
+      <div id="tab-website" class="tab-body">
+        <div class="stack">
+          <input id="url-input" type="text" placeholder="http://secure-login-example.xyz/verify/account" />
+          <div class="row-gap">
+            <button id="scan-current-tab-btn" class="btn btn-primary">Scan Active Tab</button>
+            <button id="scan-url-btn" class="btn btn-secondary">Scan Input URL</button>
+          </div>
+          <button id="test-sample-url-btn" class="btn btn-ghost btn-sm">
+            Test Sample Phishing URL (secure-login-example.xyz)
+          </button>
+        </div>
+      </div>
+
+      <!-- Files Tab -->
+      <div id="tab-files" class="tab-body hidden">
+        <div class="stack">
+          <input id="file-input" type="file" />
+          <button id="scan-file-btn" class="btn btn-primary">Static Malware Scan</button>
+          <div class="hint">Static analysis only (hashes, entropy, YARA) — never executes files.</div>
+        </div>
+      </div>
+
+      <!-- Gmail Tab -->
+      <div id="tab-gmail" class="tab-body hidden">
+        <div class="stack">
+          <button id="scan-open-gmail-btn" class="btn btn-primary">Scan Open Gmail Email</button>
+          <input id="gmail-sender" type="text" placeholder="Sender (e.g. security@micros0ft-verify.xyz)" />
+          <input id="gmail-subject" type="text" placeholder="Email subject" />
+          <textarea id="gmail-body" rows="3" placeholder="Or paste email body here..."></textarea>
+          <button id="scan-gmail-text-btn" class="btn btn-secondary">Analyze Email Text</button>
+        </div>
+      </div>
+
+      <div id="scan-status" class="hint" style="margin-top: 8px;"></div>
+      <div id="result-box" class="result-box hidden"></div>
+    </section>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

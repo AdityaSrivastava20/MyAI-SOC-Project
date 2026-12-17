@@ -1,0 +1,19 @@
+{
+  "url_detection": {
+    "algorithm": "RandomForestClassifier",
+    "artifact": "url_model.pkl",
+    "threshold_malicious": 0.7,
+    "threshold_suspicious": 0.4
+  },
+  "phishing_detection": {
+    "algorithm": "TF-IDF + LogisticRegression",
+    "artifact": "phishing_model.pkl",
+    "threshold_phishing": 0.65,
+    "threshold_suspicious": 0.38
+  },
+  "log_anomaly": {
+    "algorithm": "IsolationForest + MLPAutoencoder",
+    "artifact": "anomaly_model.pkl",
+    "threshold_anomaly": 0.55
+  }
+}

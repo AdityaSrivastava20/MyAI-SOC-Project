@@ -1,0 +1,17 @@
+subject,body,sender,label
+"Weekly Engineering Standup Notes","Hi team, please review the sprint backlog before tomorrow's 10am standup on Zoom. Thanks!",lead@acme-corp.local,0
+"Q4 Architecture Review Deck","Attached is the updated architecture PDF for Friday's review session. Let me know if you have feedback.",architect@acme-corp.local,0
+"GitHub Pull Request #412 Merged","Your pull request in ai-soc-core has been reviewed and merged into main.",notifications@github.com,0
+"Your AWS Monthly Billing Statement","Your invoice for November 2026 is ready in the AWS Billing Console.",no-reply@amazonaws.com,0
+"Team Lunch Schedule for Friday","Vote on your preferred restaurant in the internal Slack channel by 3 PM.",hr@acme-corp.local,0
+"PyCon 2026 Call for Proposals","Submissions for talks and workshops are now open until January 15.",program@pycon.org,0
+"Security Patch Maintenance Window","Routine Linux kernel patching will occur Sunday 02:00-04:00 UTC.",ops@acme-corp.local,0
+"Project Onboarding Documentation","Welcome aboard! Here is the link to our internal Confluence onboarding checklist.",people@acme-corp.local,0
+"URGENT: Verify Your Corporate Account Immediately","We detected unauthorized login attempts. Click http://secure-login-example.xyz/verify/account within 2 hours or your account will be suspended.",security@micros0ft-verify.xyz,1
+"Action Required: Payroll Bank Details Update","Please re-enter your banking password and SSN at http://hr-payroll-update.tk/login to avoid salary delay.",payroll@acme-support.tk,1
+"Your PayPal Account Has Been Limited","Confirm your credit card and password immediately via http://paypal-confirm.ml/signin to restore access.",service@paypa1-alerts.ml,1
+"CEO Urgent Wire Transfer Request","Are you at your desk? I need you to process an urgent confidential wire transfer of $24,500 right now. Reply with your phone number.",ceo-exec@gmail.com,1
+"Final Notice: Mailbox Quota Exceeded 99%","Upgrade your corporate mailbox now or lose incoming emails: http://webmail-auth-check.top/sso/reset",admin@mail-quota-alert.top,1
+"DHL Parcel Delivery Held - Fee Required","Your package cannot be delivered until you pay the $2.99 customs fee at http://dhl-track-fee.pw/pay",tracking@dhl-delivery-notice.pw,1
+"Microsoft 365 Password Expiry Notice","Your password expires today. Keep current password here: http://office365-keep-pass.gq/auth",support@o365-security-notice.gq,1
+"Invoice #9921 Overdue - Download Remittance","Please enable macros in the attached invoice_9921.docm and verify your credentials.",billing@vendor-payments-alert.xyz,1

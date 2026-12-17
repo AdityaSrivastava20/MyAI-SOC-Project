@@ -1,0 +1,70 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: aisoc
+      POSTGRES_PASSWORD: aisoc_secret
+      POSTGRES_DB: ai_soc
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aisoc -d ai_soc"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://aisoc:aisoc_secret@postgres:5432/ai_soc
+      JWT_SECRET: ${JWT_SECRET:-ai-soc-docker-secret}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  personal-app:
+    build:
+      context: .
+      dockerfile: apps/personal/Dockerfile
+    ports:
+      - "8001:8001"
+    environment:
+      DATABASE_URL: postgresql+psycopg://aisoc:aisoc_secret@postgres:5432/ai_soc
+      JWT_SECRET: ${JWT_SECRET:-ai-soc-docker-secret}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  enterprise-app:
+    build:
+      context: .
+      dockerfile: apps/enterprise/Dockerfile
+    ports:
+      - "8002:8002"
+    environment:
+      DATABASE_URL: postgresql+psycopg://aisoc:aisoc_secret@postgres:5432/ai_soc
+      JWT_SECRET: ${JWT_SECRET:-ai-soc-docker-secret}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    image: node:22-alpine
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  pg_data:

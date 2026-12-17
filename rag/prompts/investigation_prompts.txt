@@ -1,0 +1,6 @@
+Analyze Incident {incident_code} using ONLY the verified evidence timeline, Threat Intelligence enrichment, and retrieved SOP guidance below.
+Provide:
+1. Executive Summary
+2. Attack Stage Progression & Root Cause
+3. Observed IOCs & MITRE ATT&CK Mapping
+4. Prioritized Containment & Remediation Steps
